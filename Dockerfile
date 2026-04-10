@@ -2,11 +2,16 @@ FROM node:20-slim
 
 # System deps needed for native npm modules (sqlite3 etc.)
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3 make g++ git curl \
+    python3 make g++ git curl unzip \
     && rm -rf /var/lib/apt/lists/*
 
-# Install elizaos CLI globally
-RUN npm install -g @elizaos/cli@1.7.2
+# Install bun, then elizaos CLI
+# --ignore-scripts skips the ollama plugin postinstall (not needed — we use Groq)
+RUN curl -fsSL https://bun.sh/install | bash && \
+    export PATH="/root/.bun/bin:$PATH" && \
+    npm install -g @elizaos/cli@1.7.2 --ignore-scripts
+
+ENV PATH="/root/.bun/bin:$PATH"
 
 WORKDIR /app
 
