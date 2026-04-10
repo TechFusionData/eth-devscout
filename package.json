@@ -1,0 +1,29 @@
+{
+  "name": "eth-devscout",
+  "version": "1.0.0",
+  "description": "DevScout — Ethereum open-source intelligence agent built with ElizaOS v2 and Nosana GPU",
+  "main": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "start": "elizaos start --character characters/agent.character.json",
+    "dev": "elizaos dev --character characters/agent.character.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@elizaos/core": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  },
+  "keywords": [
+    "ethereum",
+    "eliza",
+    "elizaos",
+    "nosana",
+    "open-source",
+    "contributor",
+    "agent"
+  ],
+  "author": "TechFusionData",
+  "license": "MIT"
+}
